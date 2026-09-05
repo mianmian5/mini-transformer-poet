@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install torch (CPU)
+      run: |
+        python -m pip install --upgrade pip
+        pip install torch --index-url https://download.pytorch.org/whl/cpu
+    - name: Import test
+      run: |
+        python -c "
+        import torch
+        from transformer import Transformer
+        # 用极小配置验证前向传播
+        import torch.nn as nn
+        model = Transformer(
+            vocab_size=128, dim=64, n_layers=2,
+            n_heads=4, intermediate_dim=128
+        )
+        x = torch.randint(0, 128, (2, 16))
+        logits = model(x)
+        print(f'✅ Transformer 前向传播 OK, logits shape: {tuple(logits.shape)}')
+        "
