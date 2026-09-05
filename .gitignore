@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 训练产物
+models/
+checkpoints/
+*.pt
+*.pth
+
+# 编辑器
+.vscode/
+.idea/
+
+# 系统
+.DS_Store
